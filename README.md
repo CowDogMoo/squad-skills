@@ -40,14 +40,19 @@ Skills here are:
 This repo is a Claude Code plugin (`.claude-plugin/plugin.json`),
 registered in the `cowdogmoo` marketplace hosted by
 [squad-agents](https://github.com/cowdogmoo/squad-agents). The
-squad-agents plugin declares this one as a dependency — its agents
-load skills from here at runtime — and dependencies are not
-auto-installed, so install both:
+squad-agents plugin declares this one as a dependency, so installing
+squad-agents installs squad-skills with it:
 
 ```text
 /plugin marketplace add cowdogmoo/squad-agents
-/plugin install squad-skills@cowdogmoo
 /plugin install squad-agents@cowdogmoo
+```
+
+For the skills without the agents, install just this plugin from the
+same marketplace:
+
+```text
+/plugin install squad-skills@cowdogmoo
 ```
 
 The music skills (Quad Cortex, Guitar Pro, transcription, Ableton) ship
@@ -62,6 +67,12 @@ descriptions:
 
 Plugin `version` is pinned, so CI requires a bump in every plugin
 manifest whenever a skill or manifest changes.
+
+Each release is tagged `<plugin-name>--v<version>` (for example
+`squad-skills--v0.8.20` and `cowdogmoo-music--v0.8.20`), the form Claude
+Code resolves dependency version ranges against. The Release Tags
+workflow creates the tags from each plugin's `version` when a bump lands
+on `main`; never move or delete one.
 
 ### Gemini CLI and Codex
 
