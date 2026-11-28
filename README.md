@@ -107,92 +107,91 @@ each listed path exactly one level deep.
 
 ### engineering/
 
-Language knowledge bases (review criteria, testing patterns, documentation
-and security guides), the Ansible, Taskfile, Cobra/Viper, README, changelog
-and Grafana dashboard standards, the shared review and security-audit loops,
-and the pipeline skills that chain
-[squad-agents](https://github.com/cowdogmoo/squad-agents) agents. The
-squad-agents agents load these by name, so they ship in the main
-`squad-skills` plugin that squad-agents depends on (squad also reads only
-that manifest's `skills` list when it scans this repo as a skill catalog).
+Language knowledge bases (review, testing, documentation, security), the
+Ansible, Taskfile, Cobra/Viper, README, changelog and Grafana standards, the
+shared review and audit loops, and pipelines that chain
+[squad-agents](https://github.com/cowdogmoo/squad-agents) agents. Those
+agents load these by name, so they ship in the main `squad-skills` plugin.
+squad also reads only that manifest's `skills` list when it scans this repo
+as a catalog.
 
 | Skill | Description |
 | --- | --- |
-| [ansible-molecule-guide](./engineering/ansible-molecule-guide) | Molecule testing for Ansible roles and collections: scenario layout, molecule.yml, converge and verify playbooks, multi-platform matrices, idempotence, and prepare/cleanup. |
-| [ansible-standards](./engineering/ansible-standards) | Ansible authoring and review standards for collections, roles, and playbooks: the Zen of Ansible, naming, FQCN, variables, loops, handlers, error handling, idempotency, security, linting, and checklists. |
-| [changelog-standards](./engineering/changelog-standards) | Changelog standards: Keep a Changelog sections, entry style, semantic versioning and breaking changes, and antsibull-changelog fragments for Ansible collections. |
-| [cobra-viper-best-practices](./engineering/cobra-viper-best-practices) | Best practices for Go CLIs built on Cobra and Viper: command design, flags, config binding, error handling, testing, completions, and anti-patterns. |
-| [go-documentation-standards](./engineering/go-documentation-standards) | The Go Doc Comments spec in practice: syntax by declaration type, what to document, common mistakes, and a checklist. |
-| [go-pipeline](./engineering/go-pipeline) | Runs the Go quality pipeline over a module: go-cobra, go-review, go-tests, then go-doc-comments, with build and test gates between stages. |
-| [go-review-criteria](./engineering/go-review-criteria) | Review criteria for Go: error handling, concurrency, data management, interface and type design, API design, performance, and package layout. |
-| [go-security-audit](./engineering/go-security-audit) | Runs a parallel Go security audit with the go-security-injection and go-security-resources subagents, then verifies build and tests. |
-| [go-testing-patterns](./engineering/go-testing-patterns) | Idiomatic Go testing: table-driven tests, subtests, helpers, mocking, benchmarks, coverage, Cobra CLI tests, and what not to test. |
-| [golang-security-guide](./engineering/golang-security-guide) | Go security guide: static-analysis tools, common vulnerabilities, memory safety, gRPC, cryptography, and a checklist. |
-| [grafana-dashboard-standards](./engineering/grafana-dashboard-standards) | Grafana dashboard standards: USE, RED and the Four Golden Signals, visual hierarchy, panel choice, sprawl control, query performance, and a maturity model. |
-| [nodejs-documentation-standards](./engineering/nodejs-documentation-standards) | JSDoc standards for Node.js and TypeScript: syntax by declaration type, tag reference, what to document, common mistakes, and a checklist. |
-| [nodejs-review-criteria](./engineering/nodejs-review-criteria) | Review criteria for Node.js and TypeScript: error handling, async patterns, type safety, code structure, API design, performance, and modules. |
-| [nodejs-security-guide](./engineering/nodejs-security-guide) | Node.js and TypeScript security guide: static-analysis tools, common vulnerabilities, cryptography, dependency security, ReDoS, and a checklist. |
-| [nodejs-testing-patterns](./engineering/nodejs-testing-patterns) | Jest and Vitest patterns: parameterized tests, describe/it layout, fixtures, mocking, async tests, coverage, and what not to test. |
-| [python-documentation-standards](./engineering/python-documentation-standards) | Python documentation standards: PEP 257 docstrings, comments, type hints, codetags, linter directives, and a checklist. |
-| [python-review-criteria](./engineering/python-review-criteria) | Review criteria for Python: exception handling, type annotations, pattern matching, data models, function and class design, and async patterns. |
-| [python-security-guide](./engineering/python-security-guide) | Python security guide: static-analysis tools, common vulnerabilities, insecure deserialization, web frameworks, cryptography, supply chain, secrets, and a checklist. |
-| [python-testing-patterns](./engineering/python-testing-patterns) | pytest patterns: parametrized tests, fixtures, exceptions, mocking, async tests, Hypothesis, snapshots, markers, and coverage. |
-| [readme-standards](./engineering/readme-standards) | README standards: essential sections, progressive disclosure, writing style, project-type variations, and a checklist. |
-| [review-loop](./engineering/review-loop) | Shared edit-or-readonly review loop for the go-review, rust-review, python-review and nodejs-review agents: discovery, edit vs readonly mode, verify-after-edit, budget, severity scale and report formats. The caller supplies the language, globs, verify commands and categories. |
-| [rust-documentation-standards](./engineering/rust-documentation-standards) | Rustdoc conventions: doc-comment syntax by item type, special sections, intra-doc links, doc tests, and a checklist. |
-| [rust-pipeline](./engineering/rust-pipeline) | Runs the Rust quality pipeline over a crate or workspace: rust-review, rust-tests, then rust-doc-comments, with clippy, test, and build gates. |
-| [rust-review-criteria](./engineering/rust-review-criteria) | Review criteria for Rust: error handling, ownership, concurrency, trait and API design, performance, modules, security, and testing. |
-| [rust-testing-patterns](./engineering/rust-testing-patterns) | Rust testing patterns: unit and integration tests, rstest and test-case, error and async tests, mocking, property tests, and doc tests. |
-| [security-audit-loop](./engineering/security-audit-loop) | Shared loop for the six security stage agents (Go, Node.js and Python injection and resources): discovery, read-before-analyze, edit vs readonly mode, verify and revert, budget, severity scale and report formats. The caller supplies the language, globs, build/test commands and categories. |
-| [taskfile-standards](./engineering/taskfile-standards) | go-task Taskfile standards and review criteria: structure, variables and environment, task design, dependencies, cross-platform use, change detection, CI, security, and anti-patterns. |
+| [ansible-molecule-guide](./engineering/ansible-molecule-guide) | Molecule testing for Ansible roles: scenario layout, converge and verify playbooks, multi-platform matrices, idempotence. |
+| [ansible-standards](./engineering/ansible-standards) | How to write and review Ansible: naming, FQCN, variables, handlers, error handling, idempotency, security, linting. |
+| [changelog-standards](./engineering/changelog-standards) | Keep a Changelog entries, semantic versioning, and antsibull-changelog fragments for Ansible collections. |
+| [cobra-viper-best-practices](./engineering/cobra-viper-best-practices) | Cobra and Viper for Go CLIs: command design, flags, config binding, errors, completions, anti-patterns. |
+| [go-documentation-standards](./engineering/go-documentation-standards) | Go doc comments per the spec: syntax by declaration type, what to document, common mistakes. |
+| [go-pipeline](./engineering/go-pipeline) | Runs go-cobra, go-review, go-tests, then go-doc-comments over a module, with build and test gates between stages. |
+| [go-review-criteria](./engineering/go-review-criteria) | What to look for reviewing Go: errors, concurrency, interfaces, API design, performance, package layout. |
+| [go-security-audit](./engineering/go-security-audit) | Runs the go-security-injection and go-security-resources subagents in parallel, then checks build and tests. |
+| [go-testing-patterns](./engineering/go-testing-patterns) | Idiomatic Go tests: table-driven, subtests, helpers, mocking, benchmarks, coverage, and what not to test. |
+| [golang-security-guide](./engineering/golang-security-guide) | Go security: static-analysis tools, common vulnerabilities, memory safety, gRPC, cryptography. |
+| [grafana-dashboard-standards](./engineering/grafana-dashboard-standards) | Dashboard design: USE, RED and the Four Golden Signals, panel choice, sprawl, query performance. |
+| [nodejs-documentation-standards](./engineering/nodejs-documentation-standards) | JSDoc for Node.js and TypeScript: syntax by declaration type, tags, what to document. |
+| [nodejs-review-criteria](./engineering/nodejs-review-criteria) | What to look for reviewing Node.js and TypeScript: errors, async, types, API design, performance. |
+| [nodejs-security-guide](./engineering/nodejs-security-guide) | Node.js and TypeScript security: static-analysis tools, common vulnerabilities, crypto, dependencies, ReDoS. |
+| [nodejs-testing-patterns](./engineering/nodejs-testing-patterns) | Jest and Vitest patterns: parameterized tests, fixtures, mocking, async tests, coverage. |
+| [python-documentation-standards](./engineering/python-documentation-standards) | Python docs: PEP 257 docstrings, comments, type hints, codetags, linter directives. |
+| [python-review-criteria](./engineering/python-review-criteria) | What to look for reviewing Python: exceptions, type annotations, data models, function and class design, async. |
+| [python-security-guide](./engineering/python-security-guide) | Python security: static-analysis tools, deserialization, web frameworks, crypto, supply chain, secrets. |
+| [python-testing-patterns](./engineering/python-testing-patterns) | pytest patterns: parametrized tests, fixtures, mocking, async, Hypothesis, snapshots, coverage. |
+| [readme-standards](./engineering/readme-standards) | What belongs in a README: essential sections, progressive disclosure, writing style, project-type variations. |
+| [review-loop](./engineering/review-loop) | The loop the go-review, rust-review, python-review and nodejs-review agents share: discovery, edit or readonly mode, verify after edit, budget, severity scale, report formats. The caller supplies language, globs, and verify commands. |
+| [rust-documentation-standards](./engineering/rust-documentation-standards) | Rustdoc: comment syntax by item type, special sections, intra-doc links, doc tests. |
+| [rust-pipeline](./engineering/rust-pipeline) | Runs rust-review, rust-tests, then rust-doc-comments over a crate or workspace, with clippy, test, and build gates. |
+| [rust-review-criteria](./engineering/rust-review-criteria) | What to look for reviewing Rust: errors, ownership, concurrency, traits, API design, performance, security. |
+| [rust-testing-patterns](./engineering/rust-testing-patterns) | Rust tests: unit and integration, rstest and test-case, async, mocking, property tests, doc tests. |
+| [security-audit-loop](./engineering/security-audit-loop) | The loop the six security stage agents (Go, Node.js, Python; injection and resources) share: discovery, edit or readonly mode, verify and revert, severity scale, report formats. The caller supplies language, globs, and commands. |
+| [taskfile-standards](./engineering/taskfile-standards) | go-task Taskfile standards: structure, variables, task design, dependencies, cross-platform use, CI, security. |
 
 ### testing/
 
-| Skill                                                                      | Description                                                                                                                                                                                                                                                       |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [enqueue-coverage-targets](./testing/enqueue-coverage-targets)             | Orchestrator-workers pattern for raising test coverage in Go, Node.js/TypeScript, Python, or Rust: `scripts/enqueue.sh` measures once and queues every unit below target, you drain the queue writing tests, then re-measure. Per-language rules in `references/`. |
-| [quorum](./testing/quorum)                                                 | Unanimous completion gate: runs the project's deterministic checks plus one skeptic seat over the acceptance criteria, judged by a deterministic unanimity judge; any veto, abstention, or missing ballot means NOT_COMPLETE. Ships harness scripts and `scripts/test.mjs`. |
-| [score-coverage-and-report-gaps](./testing/score-coverage-and-report-gaps) | Measure baseline test coverage, enumerate zero-coverage functions and untested packages, prioritize, write tests, re-verify, report the before/after delta.                                                                                                        |
-| [test-writer-honesty](./testing/test-writer-honesty)                       | Shared discipline rules for any test-writing agent: never clobber existing tests, never fall back to `Write` when `Edit` fails, tie the final report to `git diff --stat`.                                                                                         |
+| Skill | Description |
+| --- | --- |
+| [enqueue-coverage-targets](./testing/enqueue-coverage-targets) | Raises coverage in Go, Node.js, Python, or Rust. `scripts/enqueue.sh` measures once and queues every unit below target. You drain the queue writing tests, then re-measure. |
+| [quorum](./testing/quorum) | A completion gate. Deterministic checks and one skeptic seat go over your acceptance criteria, and a judge script decides. Any veto, abstention, or missing ballot means NOT_COMPLETE. |
+| [score-coverage-and-report-gaps](./testing/score-coverage-and-report-gaps) | Measure baseline coverage, list untested functions and packages, write tests for the biggest gaps, then report the before and after. |
+| [test-writer-honesty](./testing/test-writer-honesty) | Rules for any test-writing run: don't clobber existing tests, don't fall back to `Write` when `Edit` fails, tie the report to `git diff --stat`. |
 
 ### writing-quality/
 
-| Skill                                                                                        | Description                                                                                                                                                                           |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [comment-scrub-playbook](./writing-quality/comment-scrub-playbook)                           | Classify source-code comments into five delete-candidate categories and decide delete vs. trim vs. keep. Caller supplies language, directive list, and build-verify command.          |
-| [detect-llm-tells](./writing-quality/detect-llm-tells)                                       | Score prose paragraphs or code comments against 8 LLM-generated-text tell categories with cluster scoring (flag at 3+ converging categories).                                         |
-| [doc-comments-discovery-and-fix-loop](./writing-quality/doc-comments-discovery-and-fix-loop) | Discover public/exported declarations missing or carrying deficient doc comments, prioritize by impact, apply proportional fixes in a read-then-edit loop, verify compilation, report. |
+| Skill | Description |
+| --- | --- |
+| [comment-scrub-playbook](./writing-quality/comment-scrub-playbook) | Sorts source comments into five delete-candidate categories and decides delete, trim, or keep. The caller supplies the language and build-verify command. |
+| [detect-llm-tells](./writing-quality/detect-llm-tells) | Scores prose or code comments against eight LLM-tell categories. Three or more converging categories gets flagged. |
+| [doc-comments-discovery-and-fix-loop](./writing-quality/doc-comments-discovery-and-fix-loop) | Finds public declarations with missing or weak doc comments, fixes the worst first, checks it still compiles, and reports. |
 
 ### music/
 
-| Skill                                                                      | Description                                                                                                                                                                                                                                                    |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ableton-double-track-timing](./music/ableton-double-track-timing) | Find timing slips between doubled guitar tracks from the saved `.als`: an exact clip-placement check that names the nudged copy, a section compare for repeated bars, a DI attack-envelope cross-correlation and an optional amp-render second opinion, each with an injected-shift control, plus a dry-run-first clip mover and a collateral check for fixes the user asks for. |
-| [ableton-live-computer-use](./music/ableton-live-computer-use)     | Drive Ableton Live 12 by screen control for what `ableton-mcp` cannot do (export, Save As, Settings, plug-in windows, warp, consolidate, freeze, mapping, dialogs): a full UI map, a model of how Live works, manual-verified shortcuts, task recipes, `live_manual.py`, which caches and full-text searches the official Live 12 manual, and `als_diff.py`, which lists what changed between two sets.                                                        |
-| [guitar-pro](./music/guitar-pro)                                           | Read, write, and analyze Guitar Pro tablature (`.gp5`, native `.gp`, MusicXML) via a bundled PyGuitarPro/alphaTab helper; handles the silent-corruption defects in both libraries.                                                                              |
-| [quad-cortex-neural-capture](./music/quad-cortex-neural-capture)           | Quad Cortex Neural Capture on the user's rig (RME UCX II, Ableton, Cortex Control), with a runbook per job: capture an amp-sim plugin (gate off, everything else as played, Neural Capture V1), edit the preset hosting it in Cortex Control, measure it against the plugin with the bundled `analyze.py` (LUFS offset, banded deltas, coherence, null depth, ESR), and the Odeholm thall amp's controls, presets, and `.afx` reader. Owns the claim ladder (configured / structurally faithful / measured). |
-| [quad-cortex-preset-to-plugin](./music/quad-cortex-preset-to-plugin)       | Rebuild a Quad Cortex preset as a plugin chain in the DAW and prove the match: map QC blocks to Neural DSP settings (chaining in blocks the amp sim lacks), write preset files directly with `write_preset.py`, re-amp the DI offline through the chain with `render_chain.py` (no plugin windows), score it with `quad-cortex-neural-capture`'s `analyze.py`, and re-check on a second take. |
-| [tab-vs-recording](./music/tab-vs-recording)                               | Score how faithful a MIDI guitar tab is to a real recording with `compare_tab.py`: chroma DTW alignment, a same-song confidence, and note-level F-measure with per-quarter scores that localize wrong passages. |
-| [transcribe-guitar-riff](./music/transcribe-guitar-riff)                   | Turn an Ableton guitar clip (or a WAV) into verified notes: locate the exact sample region a clip plays from the `.als`, cut it bit-exact, estimate per-sixteenth fundamentals with a CQT harmonic-salience script that survives high-gain tremolo picking, decide the octave from tuning-grid and difference-tone evidence, author a cleaned MIDI, place an A/B reference track in Live, and write a verified `.gp5` tab (native `.gp` for 8+ strings through `guitar-pro`).                                                                                     |
+| Skill | Description |
+| --- | --- |
+| [ableton-double-track-timing](./music/ableton-double-track-timing) | Finds timing slips between doubled guitar tracks from the saved `.als`. Runs a clip-placement check, a section compare, and a DI attack-envelope check, each with an injected-shift control. Fixes only when asked, dry run first. |
+| [ableton-live-computer-use](./music/ableton-live-computer-use) | Drives Ableton Live 12 by screen control for what `ableton-mcp` can't do: export, Save As, Settings, plug-in windows, warp, freeze. Bundles `live_manual.py` (searches the Live 12 manual) and `als_diff.py` (diffs two sets). |
+| [guitar-pro](./music/guitar-pro) | Reads, writes, and analyzes Guitar Pro tabs (`.gp5`, `.gp`, MusicXML) with a bundled PyGuitarPro/alphaTab helper that works around silent-corruption bugs in both. |
+| [quad-cortex-neural-capture](./music/quad-cortex-neural-capture) | Quad Cortex Neural Capture on the author's rig: capture an amp-sim plugin, edit the hosting preset in Cortex Control, and measure the result against the plugin with `analyze.py` (null test, band deltas, coherence, ESR). Also covers the Odeholm thall amp. |
+| [quad-cortex-preset-to-plugin](./music/quad-cortex-preset-to-plugin) | The reverse: rebuild a Quad Cortex preset as a Neural DSP plugin chain, re-amp the DI offline with `render_chain.py`, and score it against the QC. |
+| [tab-vs-recording](./music/tab-vs-recording) | Scores how faithful a MIDI guitar tab is to a recording with `compare_tab.py`: same-song confidence, note-level F-measure, and per-quarter scores that point at the wrong passages. |
+| [transcribe-guitar-riff](./music/transcribe-guitar-riff) | Works out the notes of a recorded riff from an Ableton clip or a WAV, settles the octave, and delivers cleaned MIDI, an A/B reference track in Live, and a verified `.gp5` tab. |
 
 ### release/
 
 | Skill | Description |
 | --- | --- |
-| [ansible-collection-release](./release/ansible-collection-release) | Cut an Ansible collection release: pick the SemVer bump from commits since the last tag, write and validate the antsibull-changelog fragment (`scripts/check-fragment.py`), run the Taskfile `release` / `release-finalize` flow, and verify the GitHub release and Galaxy publish. |
+| [ansible-collection-release](./release/ansible-collection-release) | Cuts an Ansible collection release: picks the SemVer bump, writes and checks the changelog fragment, runs the Taskfile release flow, and verifies the GitHub release and Galaxy publish. |
 
 ### cooking/
 
-| Skill                                                                | Description                                                                                                                                                     |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [detect-dinner-freezer-protein](./cooking/detect-dinner-freezer-protein) | Map a dish name (and optionally a recipe URL) to the protein to take out of the freezer that morning — a normalized keyword like `chicken` or `meatballs` — or `null` with a reason for meatless dishes. |
-| [extract-recipe-grocery-list](./cooking/extract-recipe-grocery-list) | Fetch recipe URLs, extract ingredients (preferring schema.org JSON-LD), and produce a deduplicated grocery list grouped by aisle with per-item dish annotations. |
+| Skill | Description |
+| --- | --- |
+| [detect-dinner-freezer-protein](./cooking/detect-dinner-freezer-protein) | Maps a dish name (and optionally a recipe URL) to the protein to thaw that morning, like `chicken` or `meatballs`, or `null` with a reason for meatless dishes. |
+| [extract-recipe-grocery-list](./cooking/extract-recipe-grocery-list) | Pulls ingredients from recipe URLs (schema.org JSON-LD first) into one deduplicated grocery list grouped by aisle, with the dish each item is for. |
 
 ### devices/
 
 | Skill | Description |
 | --- | --- |
-| [organize-iphone-home-screen](./devices/organize-iphone-home-screen) | Reorganize an iPhone Home Screen from a Mac over USB with the Unjiggle CLI: scan, plan with the user, preview with a read-only check, apply only after approval, verify by rescanning. Bundles a workspace setup script, a plan builder with coverage checks, a fixed-icon lister, and `installed_first.py`, which puts installed apps ahead of offloaded icons inside folders. |
+| [organize-iphone-home-screen](./devices/organize-iphone-home-screen) | Reorganizes an iPhone Home Screen from a Mac over USB with the Unjiggle CLI. Scan, plan with you, preview, apply after approval, rescan. `installed_first.py` puts installed apps ahead of offloaded ones in folders. |
 
 ## Skill Structure
 
