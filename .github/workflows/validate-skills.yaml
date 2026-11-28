@@ -172,6 +172,9 @@ jobs:
       - name: Test the policy checks
         run: python3 .github/scripts/test_check_skills.py
 
+      - name: Test the release tagger
+        run: python3 .github/scripts/test_tag_releases.py
+
       - name: Require a plugin version bump
         if: github.event_name == 'pull_request'
         env:
