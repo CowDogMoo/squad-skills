@@ -222,10 +222,9 @@ corroboration; the cleaned reading is authored from the salience table.
   On an older build that fails with "Cannot set the Loopstart behind the
   Songlength", set a short loop at bar 1 first, then the real one.
 - **Arrangement note read-back.** After duplicating the Session clip to
-  Arrangement, verify with `get_arrangement_clip_notes` (1-based track/clip
-  indices or clip name; start/end filters use clip beats, end exclusive).
-  Session clips still have no note reader. Use the editor screenshot as a
-  fallback if the Arrangement reader is unavailable or fails.
+  Arrangement, verify with `get_arrangement_clip_notes`. Session clips
+  still have no note reader. Use the editor screenshot as a fallback if the
+  Arrangement reader is unavailable or fails.
 - **Live's octave naming** is C3 = MIDI 60, so MIDI 64 shows as E3 in the
   clip editor while the analysis calls it E4. Say which convention a number
   uses.

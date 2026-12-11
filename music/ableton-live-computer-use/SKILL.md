@@ -86,7 +86,7 @@ API step. So are `export_audio`, `save_set`, `save_set_as`,
 `set_track_arm`, `set_track_solo`, `set_track_mute`,
 `get_arrangement_clip_notes`, `freeze_tracks`, `unfreeze_tracks`, warp-marker
 tools, `split_arrangement_clip`, `comp_take_lane_region`, and
-`set_track_automation`; see their limits in "Where the API stops".
+`set_track_automation`; see "Where the API stops".
 Settings, output-routing changes, Collect All, plug-in GUI edits,
 Consolidate, bounce, interactive comp auditioning, mapping, dialogs, and
 browser operations the tools cannot resolve are screen steps. Keep UI

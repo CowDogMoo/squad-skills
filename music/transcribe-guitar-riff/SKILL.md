@@ -15,7 +15,7 @@ printed, and the report says plainly what has not been checked by ear.
 |---|---|---|
 | Read the Live set's tracks and clips | `get_session_info`, `get_track_info`, `get_arrangement_info` | ableton-mcp equivalents, or parse the `.als` only |
 | Put a MIDI reference in Live | `create_midi_track`, `set_track_name`, `load_instrument_or_effect`, `create_clip`, `add_notes_to_clip`, `duplicate_clip_to_arrangement`, `set_arrangement_loop` | same names on ableton-mcp; skip the step and deliver the `.mid` if absent |
-| Read track output meters | `get_output_meters` (1–5000 ms; includes Main) | same server tool; screen meter fallback if unavailable |
+| Read track output meters | `get_output_meters` | same server tool; screen meter fallback if unavailable |
 | See Live's screen (clip editor or plug-in meter) | `mcp__computer-use__*` after `request_access` for "Ableton Live 12 Suite" | any screen-control MCP; otherwise ask the user to look |
 | Write the tab | `scripts/tab_build.py` for the riff string, then `scripts/gp_tab.py riff` for the `.gp5` and its MIDI; `Skill("guitar-pro")` for a native `.gp` (8+ strings) | same scripts; load the guitar-pro SKILL.md for `.gp` |
 | Hand files to the user | `SendUserFile` | attach or link the files |
@@ -460,11 +460,10 @@ track. In Live via ableton-mcp:
    shrinking the loop first and verifies read-back).
 6. Tell the user the set is unsaved and how to solo the pair.
 
-Verify the copied Arrangement MIDI clip with `get_arrangement_clip_notes`
-(1-based track/clip indices or clip name; optional start/end in clip beats,
-end exclusive). It returns clip-beat starts and first-played song beats.
-There is no Session-clip note read-back tool. If the Arrangement reader is
-unavailable or fails, open the clip in Live's editor and screenshot it.
+Verify the copied Arrangement MIDI clip with `get_arrangement_clip_notes`.
+It reads Arrangement clips only; there is no Session-clip note read-back
+tool. If it is unavailable or fails, open the clip in Live's editor and
+screenshot it.
 
 ## Step 7 - tab, and score it with the real metric
 

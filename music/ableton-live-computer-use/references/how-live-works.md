@@ -164,50 +164,43 @@ must restart to read it.
 
 The server includes Remote Script operations and macOS UI automation; a
 Live Object Model gap does not imply a missing MCP tool. Use bare tool names
-below on either the local or remote-device Ableton connection.
+below on either the local or remote-device Ableton connection. This list
+says what has a tool and what does not; each tool's own description holds
+its parameters, index bases, refusals and reply fields.
 
 - `create_midi_track` creates MIDI tracks; there is no blank audio, Group,
   or Return track creation tool. `duplicate_track` can clone an audio track.
 - Tracks, clips, cue points, browser loading, device parameters,
   tempo, mixer volume/pan, Arrangement loop and playback have tools.
-  `get_arrangement_clip_notes` reads Arrangement MIDI notes (1-based track
-  and clip indices, or clip name; optional start/end in clip beats, end
-  exclusive). `add_notes_to_arrangement_clip` and
-  `remove_arrangement_clip_notes` edit those notes. Session clips have
-  `add_notes_to_clip`, but no note read-back tool.
+  `get_arrangement_clip_notes` reads Arrangement MIDI notes;
+  `add_notes_to_arrangement_clip` and `remove_arrangement_clip_notes` edit
+  them. Session clips have `add_notes_to_clip`, but no note read-back tool.
 - `get_track_routing_options` reads current input/output and available names;
   `set_track_input` sets input type/channel, `set_track_monitoring` sets
   In/Auto/Off, and `set_track_arm`, `set_track_solo`, `set_track_mute` write
-  those states. Use returned routing names; multi-selection writes refuse
-  or restore linked changes by default. There is no output-routing setter.
-- `save_set`, `save_set_as`, and `export_audio` automate macOS dialogs.
-  They need Accessibility, stopped transport, and a safe UI (no modal dialog
-  or mapping mode); `save_set` requires an already saved, modified Set.
-  `save_set_as` needs an existing destination folder. `export_audio` supports
-  Main, all tracks, or a unique track name, explicit render range, PCM/MP3,
-  rate, depth and normalize; it leaves the loop and selection unchanged.
-  Arrangement/loop/custom exports refuse Session overrides. Check `ok`,
-  warnings, file metadata and `export_pending` before a manual retry; tempo
-  changes can invalidate its duration check. Export is distinct from bounce.
-- `freeze_tracks` / `unfreeze_tracks` use macOS Accessibility and require
-  stopped transport and Arrangement view; armed, group and ineligible tracks
-  are skipped. `split_arrangement_clip` handles audio and MIDI.
+  those states. There is no output-routing setter.
+- `save_set`, `save_set_as`, and `export_audio` drive Live's own save and
+  export dialogs. Export is distinct from bounce.
+- `freeze_tracks` / `unfreeze_tracks` freeze and unfreeze tracks.
+  `split_arrangement_clip` handles audio and MIDI.
 - `set_arrangement_clip_property` sets warp enable/mode; `get_clip_warp_markers`,
   `add_warp_marker`, `move_warp_marker`, `remove_warp_marker` operate on warped
-  Arrangement audio clips only (1-based track/clip indices).
+  Arrangement audio clips only.
 - `list_take_lanes`, `comp_take_lane_region`, `delete_take_lane_clip`, and
   `delete_take_lane` cover listing, copying a take region to the main lane,
-  and deletion. Comping refuses Arrangement recording and repeating looped
-  takes; deletion needs macOS Accessibility and stopped transport.
-- `get_track_automation` reads envelope samples at specified beats through
-  the Remote Script; listing breakpoints and `set_track_automation` writes
-  use macOS UI automation while stopped; `manage_clip_automation`
-  creates or clears clip envelopes. `capture_device_window` can open and
-  capture a plug-in window (0-based indices, macOS Accessibility and Screen
-  Recording; stopped transport unless its explicit playback-capture option
-  is used), but does not edit arbitrary GUI-only plug-in controls.
+  and deletion.
+- `get_track_automation` reads and `set_track_automation` writes track
+  automation; `manage_clip_automation` creates or clears clip envelopes.
+  `capture_device_window` opens and captures a plug-in window, but does not
+  edit GUI-only plug-in controls.
 - `get_output_meters` samples track output levels, including returns/Main;
   use it for output measurements rather than reading screen meters.
+
+The tools that drive Live's UI (save, export, freeze, take-lane deletion,
+`set_track_automation`, `capture_device_window`) need macOS Accessibility,
+and they and `get_track_automation` need the transport stopped when called.
+That holds for `capture_device_window`'s playback capture too, which starts
+and stops playback itself.
 
 Screen-control jobs still include Settings (audio device/buffer), Collect
 All, bounce, consolidate, crop, fades, interactive comp auditioning,

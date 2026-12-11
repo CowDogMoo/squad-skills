@@ -131,10 +131,10 @@ it**, and do not record a one-session failure as an application fact.
 
 Prefer `get_track_routing_options` and `set_track_input` for input routing,
 `set_track_monitoring` for In/Auto/Off, and `set_track_arm`, `set_track_solo`,
-`set_track_mute` for those states. Use the exact offered routing names;
-linked writes from a multi-track selection are refused/restored by default.
-The `.als` patch below remains a fallback when tools and screen control are
-unavailable, and for output routing, which has no setter.
+`set_track_mute` for those states. Pass the routing names
+`get_track_routing_options` returns. The `.als` patch below remains a
+fallback when tools and screen control are unavailable, and for output
+routing, which has no setter.
 
 To change routing, arm, or solo by patching the set instead:
 
@@ -189,14 +189,10 @@ For UI-only work, report which session holds the screen and stop rather
 than looping on the request.
 
 `get_track_info` reports input/output routing, monitoring, arm, solo and
-mute; `get_track_routing_options` adds available routing names.
-`set_track_input`, `set_track_monitoring`, `set_track_arm`, `set_track_solo`,
-and `set_track_mute` write those states. `set_tracks_state` can validate a
-batch with `dry_run=True` before applying it. Group/return tracks have no
-input; monitoring refuses group, return, master and frozen tracks. Audio
-device selection still requires Settings, and output routing has no setter.
-Prefer these tools over patch/reload for supported changes; keep the patch
-or manual clicks as fallbacks when a tool is unavailable or fails.
+mute, and the setters named under "Driving Live's routing" write them.
+Audio device selection still requires Settings, and output routing has no
+setter. Prefer these tools over patch/reload for supported changes; keep
+the patch or manual clicks as fallbacks when a tool is unavailable or fails.
 
 `delete_track` does work (used 2026-09-08 to strip the capture set down to
 its one capture track). Delete by name, one call at a time, and re-read the

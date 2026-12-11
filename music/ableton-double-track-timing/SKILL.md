@@ -21,7 +21,7 @@ measurements agreed.
 | Action                       | Claude Code                                                                                                                            | Other hosts                                                                   |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | Run the scripts              | Bash: `uv run --with-requirements scripts/requirements.txt python scripts/<name>.py ...` (or any Python 3.9+ with numpy and soundfile) | same, via the host's shell tool                                               |
-| Render amp stems (optional)  | `export_audio` with a unique `rendered_track` name and explicit range                                                                                    | same server tool; UI export fallback via ableton-live-computer-use if unavailable                             |
+| Render amp stems (optional)  | `export_audio`, the one server call an audit may make (step 5)                                                                         | same tool; ableton-live-computer-use export recipe if it is unavailable       |
 | Move clips (only on request) | `scripts/apply_moves.py --execute` (AbletonMCP socket 127.0.0.1:9877)                                                                  | the same JSON commands from any socket client, or the user moves them by hand |
 
 Paths are relative to this skill's directory (`${CLAUDE_SKILL_DIR}` or
@@ -29,15 +29,18 @@ Paths are relative to this skill's directory (`${CLAUDE_SKILL_DIR}` or
 
 ## Guardrails
 
-- **Read-only by default.** Finding and reporting never touches Live: every
-  detector reads the saved `.als` and the audio files on disk. Connect to the
-  Live socket only for a fix the user has explicitly asked for. An audit
-  request is not a fix request; when in doubt, report and ask. The `--inject`
-  controls shift clips in memory only; no script writes the set or its
-  samples. When the user asks for a read-only audit, hash the `.als` and its
-  samples (`shasum -a 256`) before the first script and again at the end, and
-  say in the reply that they match and that nothing touched Live (no socket,
-  no AbletonMCP call, no screen control).
+- **Read-only by default.** Finding and reporting never changes the set:
+  every detector reads the saved `.als` and the audio files on disk. The one
+  server call an audit may make is the optional step 5 amp render through
+  `export_audio`, which reads the set and writes only an audio file. Every
+  other server call, and the Live socket, is reserved for a fix the user has
+  explicitly asked for. An audit request is not a fix request; when in
+  doubt, report and ask. The `--inject` controls shift clips in memory only;
+  no script writes the set or its samples. When the user asks for a
+  read-only audit, hash the `.als` and its samples (`shasum -a 256`) before
+  the first script and again at the end, and say in the reply that they
+  match and that nothing touched Live (no socket, no AbletonMCP call, no
+  screen control) apart from any step 5 render.
 - **Save first.** These offline detectors read warp markers and MIDI notes
   from the saved `.als`, so unsaved edits give stale input. The server can
   read warped Arrangement audio markers (`get_clip_warp_markers`) and
@@ -47,11 +50,10 @@ Paths are relative to this skill's directory (`${CLAUDE_SKILL_DIR}` or
 - **Never edit the `.als` itself.** Fixes go through Live, which the user can
   undo. Make test copies (planted nudges, experiments) somewhere outside the
   project folder.
-- **No screen control unless rendering is needed.** Prefer `export_audio`
-  for optional renders; it drives Live's macOS dialog while stopped and
-  leaves the loop and selection unchanged. Keep renders to a minimum. If
-  unavailable or failing, use the ableton-live-computer-use export recipe;
-  a stray keystroke once deleted selected tracks, so leave nothing selected
+- **Render only when step 5 needs it.** Use `export_audio` and keep renders
+  to a minimum. Screen control is only the fallback: if the tool is
+  unavailable or fails, use the ableton-live-computer-use export recipe; a
+  stray keystroke once deleted selected tracks, so leave nothing selected
   and screenshot before dropdown picks in that fallback.
 - **A flag is a lead, not a verdict.** Some offsets are deliberate timing
   fixes or rhythmic slice edits. Confirm with audio before recommending a
@@ -180,11 +182,11 @@ as beyond the window.
 ### 5. Amp-render cross-check (optional; only when DI flags matter)
 
 Render only when a DI flag would change your recommendation. Use
-`export_audio` once per doubled track, with its unique `rendered_track`
-name and explicit start/length. Inspect `ok`, warnings, output metadata and
-`export_pending` before retrying; a tempo change can fail the duration
-check even when the file is correct. Use the ableton-live-computer-use
-export recipe if the tool is unavailable or fails. Then run:
+`export_audio` once per doubled track, naming the track and the render
+start and length. Read its reply before retrying; across a tempo change
+its length check can fail on a correct file. Use the
+ableton-live-computer-use export recipe if the tool is unavailable or
+fails. Then run:
 
 ```bash
 python scripts/render_xcheck.py "SET.als" --pair "A=B" --di-json di.json \

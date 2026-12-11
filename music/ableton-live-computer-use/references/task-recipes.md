@@ -8,10 +8,8 @@ differs (`python3 scripts/live_manual.py show 5.1.3`).
 
 ## Export audio (5.1.3)
 
-Prefer `export_audio` (Main/all/unique track, range, format, rate, depth,
-normalize). It drives the macOS dialog with stopped transport and a safe UI;
-check `ok`, warnings, output metadata and `export_pending` before retrying.
-Use this recipe for unsupported options or an explicit UI request.
+Prefer `export_audio`. Use this recipe for dialog options the tool does
+not offer or an explicit UI request.
 
 1. Decide the range. In Arrangement, select the time (or set the loop
    brace and Cmd+Shift+L); with nothing selected Live exports the whole
@@ -29,9 +27,8 @@ Use this recipe for unsupported options or an explicit UI request.
 
 ## Save, Save As, Collect All and Save (5.4, 5.7)
 
-Prefer `save_set` / `save_set_as` for saves (macOS Accessibility, stopped
-transport, safe UI; Save As needs an existing destination folder). Collect
-All still requires the UI.
+Prefer `save_set` / `save_set_as` for saves. Collect All still requires
+the UI.
 
 - Save: Cmd+S. Verify the `.als` modification time changed.
 - Save As: Cmd+Shift+S, then in the sheet Cmd+Shift+G to the folder, name,
@@ -120,9 +117,7 @@ need this recipe.
 
 ## Freeze, unfreeze, bounce (38.2.7, 20)
 
-Prefer `freeze_tracks` / `unfreeze_tracks` (macOS Accessibility, stopped
-transport, Arrangement view; skips armed, group and ineligible tracks).
-Bounce still requires the UI.
+Prefer `freeze_tracks` / `unfreeze_tracks`. Bounce still requires the UI.
 
 - Freeze: select the track, Cmd+Option+Shift+F or right-click the title
   bar > Freeze Track (37.1.4). The track and its devices become read-only;

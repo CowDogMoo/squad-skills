@@ -153,8 +153,11 @@ Check these with tools before the user plays, not by asking them.
 5. **Track routing, arm, and solo** — read current state with
    `get_track_info` / `get_track_routing_options`; the saved `.als` is a
    fallback and may lag unsaved edits.
-   Expected in the measurement set: M0 / Track.8 PostFxOut / S1, all armed,
-   nothing soloed, no take lanes, no clips.
+   Expected in the measurement set, by track name: "Thall Amp Raw Dawg" on
+   Ext. In channel 1, "REC plugin post FX" on the Thall track's Post FX,
+   "QC amp and cab" on Ext. In channel 3/4 (`M0`, `Track.<thall>/PostFxOut`
+   and `S1` in the `.als`); all armed, nothing soloed, no take lanes, no
+   clips.
 
 For steps 4 and 5, and for changing anything Live's UI refuses to change,
 see `references/rig-and-daw-setup.md`.

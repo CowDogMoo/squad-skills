@@ -65,12 +65,11 @@ DIs a 30 ms gap is inaudible.
 
 ## Rendering stems for the cross-check
 
-Prefer `export_audio` with a unique `rendered_track` name and explicit
-start/length for each stem. It drives Live's macOS dialog with stopped
-transport and a safe UI, leaving the loop and selection unchanged. Inspect
-`ok`, warnings and `export_pending` before retrying. If unavailable or
-failing, use the ableton-live-computer-use export recipe. These fallback
-lessons came from a session where a stray keystroke deleted selected tracks:
+Render each stem with `export_audio`, one track per call. It is the one
+server call allowed without a fix request, because it reads the set and
+writes only an audio file. If it is unavailable or fails, use the
+ableton-live-computer-use export recipe. These fallback lessons came from a
+session where a stray keystroke deleted selected tracks:
 
 - Export one track at a time: pick it in Export Audio/Video's **Rendered
   Track** dropdown, and type **Render Start** and **Length**. Don't select
