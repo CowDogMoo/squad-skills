@@ -80,8 +80,12 @@ the input gain knob will not take screen control: `totalmix-routing.md`.
 - Ableton records a track's **input**, pre-FX. To capture a plugin's output,
   record onto a second track with Audio From = that track, **Post FX**.
 - `ableton-mcp` can set plugin parameters, rename tracks, delete devices, and
-  set volumes. Use it for anything it covers; use screen control only for I/O
-  routing, monitor buttons, arming, and transport.
+  set volumes, input routing (`set_track_input` after
+  `get_track_routing_options`), monitoring (`set_track_monitoring`), and arm,
+  solo and mute (`set_track_arm`, `set_track_solo`, `set_track_mute`).
+  `start_playback` / `stop_playback` control playback. Use screen control
+  for output routing, audio-device settings, and transport Record; keep
+  manual fallbacks if a supported tool fails.
 
 ## Capture-time plugin state
 

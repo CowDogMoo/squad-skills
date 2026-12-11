@@ -129,9 +129,12 @@ screen control writing its limitation down as a property of Ableton. **Check
 what your session can actually drive before concluding the application refuses
 it**, and do not record a one-session failure as an application fact.
 
-The `.als` patch below is still worth keeping: `ableton-mcp` cannot write
-routing, arm or solo (see below), so a session with no desktop screen control
-has no other route. It is no longer the first thing to reach for.
+Prefer `get_track_routing_options` and `set_track_input` for input routing,
+`set_track_monitoring` for In/Auto/Off, and `set_track_arm`, `set_track_solo`,
+`set_track_mute` for those states. Use the exact offered routing names;
+linked writes from a multi-track selection are refused/restored by default.
+The `.als` patch below remains a fallback when tools and screen control are
+unavailable, and for output routing, which has no setter.
 
 To change routing, arm, or solo by patching the set instead:
 
@@ -178,19 +181,22 @@ Learned 2026-09-08 building the measurement set from a capture set that held
 
 `request_access` returns "Computer use is in use by another Claude session
 (<id>)" when a second session tries to drive the desktop. Nothing in that
-session can open Settings, the routing choosers, or Cortex Control until the
-first one exits or finishes. The log and `.als` checks above still work, so do
-those, report which session holds the screen, and stop rather than looping on
-the request.
+session can open Settings, the routing choosers, or Cortex Control through
+that screen-control connection until the first one exits or finishes.
+Ableton input routing and mixer/recording setters remain available through
+the server; coordinate access before any tool that itself drives the UI.
+For UI-only work, report which session holds the screen and stop rather
+than looping on the request.
 
-`ableton-mcp` cannot read or set input routing, monitoring, or the audio
-device, and it cannot **set** arm, solo, or mute either — verified against the
-installed build 2026-08-30, when a track needed arming and no tool existed.
-`get_track_info` *reports* arm, solo and mute; the only writes on offer are
-device parameters, device enable/disable, track volume, panning, and name.
-Use it for state verification and device state, and the `.als` patch + reload
-above for routing, arm, and solo — or ask the user, which is two clicks and
-does not risk the plugin coming back in a different state.
+`get_track_info` reports input/output routing, monitoring, arm, solo and
+mute; `get_track_routing_options` adds available routing names.
+`set_track_input`, `set_track_monitoring`, `set_track_arm`, `set_track_solo`,
+and `set_track_mute` write those states. `set_tracks_state` can validate a
+batch with `dry_run=True` before applying it. Group/return tracks have no
+input; monitoring refuses group, return, master and frozen tracks. Audio
+device selection still requires Settings, and output routing has no setter.
+Prefer these tools over patch/reload for supported changes; keep the patch
+or manual clicks as fallbacks when a tool is unavailable or fails.
 
 `delete_track` does work (used 2026-09-08 to strip the capture set down to
 its one capture track). Delete by name, one call at a time, and re-read the

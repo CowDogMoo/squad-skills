@@ -162,12 +162,55 @@ must restart to read it.
 
 ## Where the API stops
 
-The `ableton-mcp` control surface (Live Object Model) can create and name
-tracks, clips, notes, scenes, cue points, load browser items, set device
-parameters, tempo, volume, pan, arrangement loop, playback, and read the
-session. It cannot: open Settings, change audio device or buffer, save or
-Save As, Collect All, export or bounce, consolidate, freeze, crop, split,
-warp, edit fades or automation breakpoints by hand, open or drive a
-plug-in window, rescan plug-ins, resolve missing-file dialogs, rename
-scenes, or touch anything in a modal dialog. Those
-are the screen-control jobs.
+The server includes Remote Script operations and macOS UI automation; a
+Live Object Model gap does not imply a missing MCP tool. Use bare tool names
+below on either the local or remote-device Ableton connection.
+
+- `create_midi_track` creates MIDI tracks; there is no blank audio, Group,
+  or Return track creation tool. `duplicate_track` can clone an audio track.
+- Tracks, clips, cue points, browser loading, device parameters,
+  tempo, mixer volume/pan, Arrangement loop and playback have tools.
+  `get_arrangement_clip_notes` reads Arrangement MIDI notes (1-based track
+  and clip indices, or clip name; optional start/end in clip beats, end
+  exclusive). `add_notes_to_arrangement_clip` and
+  `remove_arrangement_clip_notes` edit those notes. Session clips have
+  `add_notes_to_clip`, but no note read-back tool.
+- `get_track_routing_options` reads current input/output and available names;
+  `set_track_input` sets input type/channel, `set_track_monitoring` sets
+  In/Auto/Off, and `set_track_arm`, `set_track_solo`, `set_track_mute` write
+  those states. Use returned routing names; multi-selection writes refuse
+  or restore linked changes by default. There is no output-routing setter.
+- `save_set`, `save_set_as`, and `export_audio` automate macOS dialogs.
+  They need Accessibility, stopped transport, and a safe UI (no modal dialog
+  or mapping mode); `save_set` requires an already saved, modified Set.
+  `save_set_as` needs an existing destination folder. `export_audio` supports
+  Main, all tracks, or a unique track name, explicit render range, PCM/MP3,
+  rate, depth and normalize; it leaves the loop and selection unchanged.
+  Arrangement/loop/custom exports refuse Session overrides. Check `ok`,
+  warnings, file metadata and `export_pending` before a manual retry; tempo
+  changes can invalidate its duration check. Export is distinct from bounce.
+- `freeze_tracks` / `unfreeze_tracks` use macOS Accessibility and require
+  stopped transport and Arrangement view; armed, group and ineligible tracks
+  are skipped. `split_arrangement_clip` handles audio and MIDI.
+- `set_arrangement_clip_property` sets warp enable/mode; `get_clip_warp_markers`,
+  `add_warp_marker`, `move_warp_marker`, `remove_warp_marker` operate on warped
+  Arrangement audio clips only (1-based track/clip indices).
+- `list_take_lanes`, `comp_take_lane_region`, `delete_take_lane_clip`, and
+  `delete_take_lane` cover listing, copying a take region to the main lane,
+  and deletion. Comping refuses Arrangement recording and repeating looped
+  takes; deletion needs macOS Accessibility and stopped transport.
+- `get_track_automation` reads envelope samples at specified beats through
+  the Remote Script; listing breakpoints and `set_track_automation` writes
+  use macOS UI automation while stopped; `manage_clip_automation`
+  creates or clears clip envelopes. `capture_device_window` can open and
+  capture a plug-in window (0-based indices, macOS Accessibility and Screen
+  Recording; stopped transport unless its explicit playback-capture option
+  is used), but does not edit arbitrary GUI-only plug-in controls.
+- `get_output_meters` samples track output levels, including returns/Main;
+  use it for output measurements rather than reading screen meters.
+
+Screen-control jobs still include Settings (audio device/buffer), Collect
+All, bounce, consolidate, crop, fades, interactive comp auditioning,
+plug-in GUI-only controls, rescans, missing-file dialogs, and scene creation/renaming.
+Use the manual recipes when a supported tool fails or is unavailable, or
+when the user explicitly requests the UI.

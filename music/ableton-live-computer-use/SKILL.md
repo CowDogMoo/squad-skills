@@ -1,6 +1,6 @@
 ---
 name: ableton-live-computer-use
-description: Drive Ableton Live 12 by screen control when the ableton-mcp API cannot, such as export or bounce, Save As, Collect All, Settings (audio device, buffer), plug-in windows, warp markers, freeze, consolidate, dialogs, and Live manual lookup. Use for "click in Ableton", "export the track from Live", "change the buffer size". Do NOT use for jobs the API covers (tracks, clips, notes, tempo, device parameters), Cortex Control or TotalMix work (quad-cortex-neural-capture), or transcribing audio (transcribe-guitar-riff).
+description: Drive Ableton Live 12 by screen control when the ableton-mcp API cannot, such as bounce, Collect All, Settings (audio device, buffer), plug-in GUI edits, consolidate, dialogs, and Live manual lookup. Use for "click in Ableton", "change the buffer size", or a requested UI fallback. Do NOT use for jobs the server covers (export_audio, save_set_as, input routing, Arrangement MIDI note read-back, freeze, warp markers, tracks, clips, tempo, device parameters) unless the UI is explicitly requested or the tool fails/is unavailable. Do NOT use for Cortex Control or TotalMix work (quad-cortex-neural-capture), or transcribing audio (transcribe-guitar-riff).
 ---
 
 # Ableton Live via screen control
@@ -22,7 +22,7 @@ surface installed, Neural DSP and Odeholm plug-ins in use.
 | Bring Live forward | `mcp__computer-use__open_application` | `computer_open_application` |
 | Click, drag, type, keys | `left_click`, `double_click`, `right_click`, `left_click_drag`, `type`, `key`, `scroll`; `computer_batch` for predictable sequences | `computer_left_click`, `computer_left_click_drag`, `computer_type`, `computer_key` |
 | Where did the click land | `mcp__computer-use__cursor_position` | `computer_cursor_position` |
-| Read or write Live state exactly | `mcp__ableton-mcp__get_session_info`, `get_track_info`, `get_device_parameters`, `get_arrangement_info`, `set_*`, `load_*` | ableton-mcp equivalents, or ask the user to read the value |
+| Read or write Live state exactly | `get_session_info`, `get_track_info`, `get_device_parameters`, `get_arrangement_info`, `set_*`, `load_*` | ableton-mcp equivalents, or ask the user to read the value |
 | Query the manual | `python3 scripts/live_manual.py search "..."` (Bash) | same script; needs Python 3.9+ and network once |
 | Check files and logs | Bash: `ls -la`, `tail ~/Library/Preferences/Ableton/Live\ 12.4.5/Log.txt` | `device_bash` |
 
@@ -81,9 +81,17 @@ what was changed, what was left alone, and what could not be verified.
 Split the request into API steps and screen steps. Anything in the
 ableton-mcp tool list (tracks, clips, notes, tempo, volume, pan, device
 parameters, browser loads, playback, cue points, arrangement loop) is an
-API step. Everything else (Settings, Save/Export, plug-in windows,
-Consolidate, Freeze, warp markers, comping, mapping, dialogs, browser
-operations the API cannot resolve) is a screen step. If the whole task is
+API step. So are `export_audio`, `save_set`, `save_set_as`,
+`get_track_routing_options`, `set_track_input`, `set_track_monitoring`,
+`set_track_arm`, `set_track_solo`, `set_track_mute`,
+`get_arrangement_clip_notes`, `freeze_tracks`, `unfreeze_tracks`, warp-marker
+tools, `split_arrangement_clip`, `comp_take_lane_region`, and
+`set_track_automation`; see their limits in "Where the API stops".
+Settings, output-routing changes, Collect All, plug-in GUI edits,
+Consolidate, bounce, interactive comp auditioning, mapping, dialogs, and
+browser operations the tools cannot resolve are screen steps. Keep UI
+recipes as fallbacks when a tool is unavailable, fails, or the user asks
+for the UI. If the whole task is
 API-shaped, this skill is not needed; do it with the API and finish.
 
 ### 2. Read the manual before an unfamiliar UI step
@@ -174,7 +182,7 @@ the user can do.
 | `live_manual.py` exits 3 | No network on first sync | Run `sync` once online, or set `LIVE_MANUAL_CACHE` to a synced copy |
 | Playing through an amp sim lags in a big set | Delay compensation is applied to armed, monitored tracks | Options > Reduced Latency When Monitoring on, in each Set used for tracking (ask first; it is saved with the Set) |
 | A set opens nearly silent, drum tracks dead | Plug-ins the set was built with are not installed here (e.g. KClip3 carrying track gain, Kontakt drums) | Read the missing-plug-in list in `Log.txt` and the device names; faders set low to feed a missing clipper are not wrong, the clipper is absent. Report, don't "fix" levels |
-| A recording made an extra take lane or a noise clip on another track | That track was already armed | Delete the main-lane clip (`delete_arrangement_clip`), then the take-lane clip and the empty lane in the UI; check arm on every track first next time |
+| A recording made an extra take lane or a noise clip on another track | That track was already armed | Delete the main-lane clip (`delete_arrangement_clip`), then `delete_take_lane_clip` and `delete_take_lane` (re-list with `list_take_lanes` between deletes; UI fallback if unavailable); check arm on every track first next time |
 
 ## Reference files
 

@@ -150,7 +150,9 @@ Check these with tools before the user plays, not by asking them.
    48 kHz-only device, so Live must run at 48 kHz to use it as input:
    choosing it at 44.1 kHz gives "Selected audio device is not available"
    and Live comes back at 48 kHz.
-5. **Track routing, arm, and solo** — read from the `.als`, not the screen.
+5. **Track routing, arm, and solo** — read current state with
+   `get_track_info` / `get_track_routing_options`; the saved `.als` is a
+   fallback and may lag unsaved edits.
    Expected in the measurement set: M0 / Track.8 PostFxOut / S1, all armed,
    nothing soloed, no take lanes, no clips.
 
@@ -335,10 +337,10 @@ cancels. Supporting measurements: `references/cross-take-validity.md`.
 | All three takes identical | Plugin bypassed *and* DI track fed from the QC's analog out | Pre-flight steps 1–3 |
 | DI == plugin take | Plugin bypassed ("Device On": Off) | `enable_device`, then re-read all parameters |
 | Live won't show a new device | Live enumerates CoreAudio at launch | Hot-plugged devices are fine; an Aggregate Device needs a restart |
-| Screen control refused: "in use by another Claude session" | Only one session can hold computer use at a time | Nothing in Live's Settings or routing can be changed until that session exits or does it itself; verify what you can from the log and the `.als`, and say which session should drive |
+| Screen control refused: "in use by another Claude session" | Only one session can hold computer use at a time | Settings and other UI-only work must wait for that session; input routing, monitoring and arm/solo/mute can use the server setters. Coordinate any UI-driving server tools; verify current state with `get_track_info` and say which session should drive |
 | Live segfaults while "Loading document" after a `.als` patch | A clip strip that removed `<AudioClip>`s but left emptied `<TakeLane>` elements behind | Rebuild from the pre-patch Backup using Live's own empty-lane form (`references/rig-and-daw-setup.md`) |
 | The previous set changed on disk when the new one was opened | Live's save prompt on switching sets defaults to **Save**; Return commits the old set's unsaved edits | Live writes a Backup copy first; record what was committed in the new project's README provenance |
-| Routing popups ignore clicks | Not an Ableton limit — Settings and the chooser popups do take screen control. Suspect this session's own screen-control state, or the click-offset bug | Re-check the session's grants and cursor; if it genuinely has no screen control, patch the `.als` and reload (`references/rig-and-daw-setup.md`) |
+| Routing popups ignore clicks | Not an Ableton limit — Settings and the chooser popups do take screen control. Suspect this session's own screen-control state, or the click-offset bug | Re-check the session's grants and cursor; use `set_track_input` for inputs; if the required tool and screen control are unavailable, patch the `.als` and reload (`references/rig-and-daw-setup.md`) |
 | Measurement contradicts Cortex Control | The app can save locally while the device runs the old state | Idle-spectrum comparison (`references/idle-noise-diagnostic.md`) |
 | Level offset looks too negative | Idle time in the take | Re-read from continuous playing only |
 | Shallow null, low coherence everywhere | Take clipped | Reject the take, re-record at QC peaks ~−3 dBFS |
