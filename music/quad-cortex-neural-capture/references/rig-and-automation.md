@@ -76,7 +76,7 @@
   clicks (observed 2026-08-31). An earlier note here claimed they never
   responded; it was wrong. Input routing, monitoring and arm/solo/mute go
   through the server first (`set_track_input`, `set_track_monitoring`,
-  `set_track_arm`, `set_track_solo`, `set_track_mute`). The `.als`-patch plus
-  File → Open Recent route in `references/rig-and-daw-setup.md` is a fallback
-  for when those tools and screen control are both unavailable, and for
-  output routing, which has no setter.
+  `set_track_arm`, `set_track_solo`, `set_track_mute`). Output routing has
+  no setter, so it goes through the chooser popups. The `.als`-patch plus
+  File → Open Recent route in `references/rig-and-daw-setup.md` is the last
+  resort, for a session with no screen control and no tool for the change.

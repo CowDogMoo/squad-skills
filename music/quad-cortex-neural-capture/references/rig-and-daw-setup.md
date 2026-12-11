@@ -132,9 +132,10 @@ it**, and do not record a one-session failure as an application fact.
 Prefer `get_track_routing_options` and `set_track_input` for input routing,
 `set_track_monitoring` for In/Auto/Off, and `set_track_arm`, `set_track_solo`,
 `set_track_mute` for those states. Pass the routing names
-`get_track_routing_options` returns. The `.als` patch below remains a
-fallback when tools and screen control are unavailable, and for output
-routing, which has no setter.
+`get_track_routing_options` returns. Output routing has no setter, so
+change it in the routing chooser by screen control. The `.als` patch below
+is the last resort, for a session with no screen control and no tool for
+the change.
 
 To change routing, arm, or solo by patching the set instead:
 
@@ -190,9 +191,10 @@ than looping on the request.
 
 `get_track_info` reports input/output routing, monitoring, arm, solo and
 mute, and the setters named under "Driving Live's routing" write them.
-Audio device selection still requires Settings, and output routing has no
-setter. Prefer these tools over patch/reload for supported changes; keep
-the patch or manual clicks as fallbacks when a tool is unavailable or fails.
+Audio device selection still requires Settings; output routing has no
+setter, so it goes through the routing chooser. Prefer these tools over
+patch/reload for supported changes; keep manual clicks, then the patch, as
+fallbacks when a tool is unavailable or fails.
 
 `delete_track` does work (used 2026-09-08 to strip the capture set down to
 its one capture track). Delete by name, one call at a time, and re-read the

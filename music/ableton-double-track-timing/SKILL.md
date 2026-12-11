@@ -18,11 +18,11 @@ measurements agreed.
 
 ## Host-environment translation
 
-| Action                       | Claude Code                                                                                                                            | Other hosts                                                                   |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Run the scripts              | Bash: `uv run --with-requirements scripts/requirements.txt python scripts/<name>.py ...` (or any Python 3.9+ with numpy and soundfile) | same, via the host's shell tool                                               |
-| Render amp stems (optional)  | `export_audio`, the one server call an audit may make (step 5)                                                                         | same tool; ableton-live-computer-use export recipe if it is unavailable       |
-| Move clips (only on request) | `scripts/apply_moves.py --execute` (AbletonMCP socket 127.0.0.1:9877)                                                                  | the same JSON commands from any socket client, or the user moves them by hand |
+| Action                       | Claude Code                                                                                                                            | Other hosts                                                                                                       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Run the scripts              | Bash: `uv run --with-requirements scripts/requirements.txt python scripts/<name>.py ...` (or any Python 3.9+ with numpy and soundfile) | same, via the host's shell tool                                                                                   |
+| Render amp stems (optional)  | `export_audio`, the one server call an audit may make (step 5)                                                                         | same tool, then the ableton-live-computer-use export recipe, or ask the user to export one stem per doubled track |
+| Move clips (only on request) | `scripts/apply_moves.py --execute` (AbletonMCP socket 127.0.0.1:9877)                                                                  | the same JSON commands from any socket client, or the user moves them by hand                                     |
 
 Paths are relative to this skill's directory (`${CLAUDE_SKILL_DIR}` or
 `$SQUAD_SKILL_DIR`).
@@ -54,7 +54,8 @@ Paths are relative to this skill's directory (`${CLAUDE_SKILL_DIR}` or
   to a minimum. Screen control is only the fallback: if the tool is
   unavailable or fails, use the ableton-live-computer-use export recipe; a
   stray keystroke once deleted selected tracks, so leave nothing selected
-  and screenshot before dropdown picks in that fallback.
+  and screenshot before dropdown picks in that fallback. On a host with no
+  screen control either, ask the user to export one stem per doubled track.
 - **A flag is a lead, not a verdict.** Some offsets are deliberate timing
   fixes or rhythmic slice edits. Confirm with audio before recommending a
   move, and say why you left each remaining flag alone.
@@ -186,7 +187,8 @@ Render only when a DI flag would change your recommendation. Use
 start and length. Read its reply before retrying; across a tempo change
 its length check can fail on a correct file. Use the
 ableton-live-computer-use export recipe if the tool is unavailable or
-fails. Then run:
+fails, or ask the user to export one stem per doubled track when the host
+has no screen control either. Then run:
 
 ```bash
 python scripts/render_xcheck.py "SET.als" --pair "A=B" --di-json di.json \

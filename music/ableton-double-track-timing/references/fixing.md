@@ -68,8 +68,10 @@ DIs a 30 ms gap is inaudible.
 Render each stem with `export_audio`, one track per call. It is the one
 server call allowed without a fix request, because it reads the set and
 writes only an audio file. If it is unavailable or fails, use the
-ableton-live-computer-use export recipe. These fallback lessons came from a
-session where a stray keystroke deleted selected tracks:
+ableton-live-computer-use export recipe, or ask the user to export one stem
+per doubled track when the host has no screen control either. These lessons
+for the screen recipe came from a session where a stray keystroke deleted
+selected tracks:
 
 - Export one track at a time: pick it in Export Audio/Video's **Rendered
   Track** dropdown, and type **Render Start** and **Length**. Don't select
