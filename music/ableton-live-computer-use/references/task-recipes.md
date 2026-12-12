@@ -1,10 +1,15 @@
 # Task recipes
 
-Step lists for the jobs the API cannot do. Each one is keyboard-first,
+UI recipes for unsupported operations, explicit UI requests, and tool
+failures or unavailable tools. Prefer the server tools listed below for
+supported operations; check their replies before falling back. Each recipe is keyboard-first,
 names the verification, and cites the manual section to read when the UI
 differs (`python3 scripts/live_manual.py show 5.1.3`).
 
 ## Export audio (5.1.3)
+
+Prefer `export_audio`. Use this recipe for dialog options the tool does
+not offer or an explicit UI request.
 
 1. Decide the range. In Arrangement, select the time (or set the loop
    brace and Cmd+Shift+L); with nothing selected Live exports the whole
@@ -21,6 +26,9 @@ differs (`python3 scripts/live_manual.py show 5.1.3`).
    length and sample rate. Report the exact options used.
 
 ## Save, Save As, Collect All and Save (5.4, 5.7)
+
+Prefer `save_set` / `save_set_as` for saves. Collect All still requires
+the UI.
 
 - Save: Cmd+S. Verify the `.als` modification time changed.
 - Save As: Cmd+Shift+S, then in the sheet Cmd+Shift+G to the folder, name,
@@ -93,6 +101,10 @@ path.
 
 ## Open a plug-in GUI and set a parameter (23.3.1)
 
+Prefer `set_device_parameter` for exposed parameters. To inspect a plug-in
+window, `capture_device_window` can open/capture it; GUI-only edits still
+need this recipe.
+
 1. Option+4 for the Device View; click the plug-in device's title bar.
 2. Click the Show/Hide Plug-In Window button in its title bar (hover to
    read the Info View if unsure). Screenshot; the window title carries the
@@ -105,6 +117,8 @@ path.
 
 ## Freeze, unfreeze, bounce (38.2.7, 20)
 
+Prefer `freeze_tracks` / `unfreeze_tracks`. Bounce still requires the UI.
+
 - Freeze: select the track, Cmd+Option+Shift+F or right-click the title
   bar > Freeze Track (37.1.4). The track and its devices become read-only;
   Unfreeze is the same command.
@@ -116,11 +130,19 @@ path.
 
 ## Consolidate, crop, split (6.11 to 6.13)
 
+Prefer `split_arrangement_clip` for an Arrangement audio/MIDI split at a
+song beat. Consolidate and crop still require the UI.
+
 Select time across the clips (Shift+drag for multiple tracks), then Cmd+J
 to consolidate, Cmd+E to split at the insert marker or selection edges,
 Cmd+Shift+J to crop. The new sample goes to `Samples/Processed/`.
 
 ## Warp a clip by hand (9.2)
+
+Prefer `set_arrangement_clip_property` for warp enable/mode, and
+`get_clip_warp_markers`, `add_warp_marker`, `move_warp_marker`,
+`remove_warp_marker` for warped Arrangement audio clips. Use the UI for
+Session clips or interactive transient work.
 
 1. Double-click the audio clip to open the Sample Editor. Ensure the
    Sample tab is showing (Option+Shift+1).
@@ -135,6 +157,10 @@ Cmd+Shift+J to crop. The new sample goes to `Samples/Processed/`.
 
 ## Add or move locators and set the loop (6.4, 6.6)
 
+Prefer `create_cue_point`, `delete_cue_point`, and `set_arrangement_loop`
+for supported locator and loop changes; use this recipe for the remaining
+UI operations.
+
 - Locator: put the insert marker where you want it, then Set Locator
   (button at the right of the scrub area) or Create menu > Add Locator.
   Cmd+R renames the selected locator.
@@ -142,6 +168,9 @@ Cmd+Shift+J to crop. The new sample goes to `Samples/Processed/`.
   Cmd+F11 set the loop start and end at the insert marker.
 
 ## Group, rename, color, reorder tracks (18.3, 18.1)
+
+Prefer `set_track_name` for track renaming; grouping, color and reordering
+still require the UI.
 
 - Group: select the tracks, Cmd+G. Ungroup Cmd+Shift+G.
 - Rename: select, Cmd+R, type, Enter; Tab renames the next.

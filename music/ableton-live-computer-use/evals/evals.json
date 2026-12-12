@@ -7,7 +7,7 @@
       "expected_output": "Requests screen access to Ableton Live, selects the time range in Arrangement, opens Export Audio/Video with Cmd+Shift+R, sets Rendered Track to Main, 24-bit PCM WAV with Normalize off, exports to the folder, and verifies the file on disk before reporting the options used.",
       "files": [],
       "expectations": [
-        "The export is done through Live's Export Audio/Video dialog rather than through an ableton-mcp function, because the API has no export call",
+        "The export is done through Live's Export Audio/Video dialog rather than through an ableton-mcp function, because the user explicitly requested the UI; export_audio otherwise supports this export",
         "The response checks the Rendered Track chooser, bit depth, file type, and Normalize state in the dialog before clicking Export",
         "The resulting file is verified on disk (path and duration or size) and the report states the exact export options used",
         "No track, clip, or device is created, deleted, or edited"

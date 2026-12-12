@@ -1,6 +1,6 @@
 ---
 name: ableton-double-track-timing
-description: Find timing slips between doubled guitar tracks in an Ableton Live set, and fix them only when asked. Covers copies of a take nudged a fraction of a beat and doubles that flam. Bundled scripts read the saved .als offline (tempo map, clips, warp markers) and run an exact clip-placement check, a DI attack-envelope cross-correlation and an optional amp-render second opinion, each with a positive control and a gate ledger. Use it whenever doubled or L/R guitars sound flammy, smeared, phasey, noisy or chorus-y where they're doubled, or the user asks to find timing problems, tighten the doubles, check whether two takes are in sync, or audit clip placement, even if they never say "timing". Do NOT use it to transcribe notes (transcribe-guitar-riff), for mix, EQ or level work (odeholm-mix-master), or for general Live UI chores such as export or Save As (ableton-live-computer-use).
+description: Find timing slips between doubled guitar tracks in an Ableton Live set, and fix them only when asked. Covers copies of a take nudged a fraction of a beat and doubles that flam. Bundled scripts read the saved .als offline (tempo map, clips, warp markers) and run an exact clip-placement check, a DI attack-envelope cross-correlation and an optional amp-render second opinion, each with a positive control and a gate ledger. Use it whenever doubled or L/R guitars sound flammy, smeared, phasey, noisy or chorus-y where they're doubled, or the user asks to find timing problems, tighten the doubles, check whether two takes are in sync, or audit clip placement, even if they never say "timing". Do NOT use it to transcribe notes (transcribe-guitar-riff), for mix, EQ or level work (odeholm-mix-master), or for general Live UI chores such as Settings or Collect All (ableton-live-computer-use).
 ---
 
 # Double-track timing in Ableton Live
@@ -18,38 +18,44 @@ measurements agreed.
 
 ## Host-environment translation
 
-| Action                       | Claude Code                                                                                                                            | Other hosts                                                                   |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Run the scripts              | Bash: `uv run --with-requirements scripts/requirements.txt python scripts/<name>.py ...` (or any Python 3.9+ with numpy and soundfile) | same, via the host's shell tool                                               |
-| Render amp stems (optional)  | `Skill("ableton-live-computer-use")`, export recipe                                                                                    | ask the user to export one stem per doubled track                             |
-| Move clips (only on request) | `scripts/apply_moves.py --execute` (AbletonMCP socket 127.0.0.1:9877)                                                                  | the same JSON commands from any socket client, or the user moves them by hand |
+| Action                       | Claude Code                                                                                                                            | Other hosts                                                                                                       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Run the scripts              | Bash: `uv run --with-requirements scripts/requirements.txt python scripts/<name>.py ...` (or any Python 3.9+ with numpy and soundfile) | same, via the host's shell tool                                                                                   |
+| Render amp stems (optional)  | `export_audio`, the one server call an audit may make (step 5)                                                                         | same tool, then the ableton-live-computer-use export recipe, or ask the user to export one stem per doubled track |
+| Move clips (only on request) | `scripts/apply_moves.py --execute` (AbletonMCP socket 127.0.0.1:9877)                                                                  | the same JSON commands from any socket client, or the user moves them by hand                                     |
 
 Paths are relative to this skill's directory (`${CLAUDE_SKILL_DIR}` or
 `$SQUAD_SKILL_DIR`).
 
 ## Guardrails
 
-- **Read-only by default.** Finding and reporting never touches Live: every
-  detector reads the saved `.als` and the audio files on disk. Connect to the
-  Live socket only for a fix the user has explicitly asked for. An audit
-  request is not a fix request; when in doubt, report and ask. The `--inject`
-  controls shift clips in memory only; no script writes the set or its
-  samples. When the user asks for a read-only audit, hash the `.als` and its
-  samples (`shasum -a 256`) before the first script and again at the end, and
-  say in the reply that they match and that nothing touched Live (no socket,
-  no AbletonMCP call, no screen control).
-- **Save first.** Warp markers and MIDI notes exist only in the saved `.als`,
-  because the Live API doesn't expose them, so an unsaved session gives stale
-  data. Ask the user to save (Cmd+S), then check the file's modification
-  time. If the file is older than their last edit, say so.
+- **Read-only by default.** Finding and reporting never changes the set:
+  every detector reads the saved `.als` and the audio files on disk. The one
+  server call an audit may make is the optional step 5 amp render through
+  `export_audio`, which reads the set and writes only an audio file. Every
+  other server call, and the Live socket, is reserved for a fix the user has
+  explicitly asked for. An audit request is not a fix request; when in
+  doubt, report and ask. The `--inject` controls shift clips in memory only;
+  no script writes the set or its samples. When the user asks for a
+  read-only audit, hash the `.als` and its samples (`shasum -a 256`) before
+  the first script and again at the end, and say in the reply that they
+  match and that nothing touched Live (no socket, no AbletonMCP call, no
+  screen control) apart from any step 5 render.
+- **Save first.** These offline detectors read warp markers and MIDI notes
+  from the saved `.als`, so unsaved edits give stale input. The server can
+  read warped Arrangement audio markers (`get_clip_warp_markers`) and
+  Arrangement MIDI notes (`get_arrangement_clip_notes`), but this offline
+  audit uses the saved file. Ask the user to save (Cmd+S), then check the
+  file's modification time. If the file is older than their last edit, say so.
 - **Never edit the `.als` itself.** Fixes go through Live, which the user can
   undo. Make test copies (planted nudges, experiments) somewhere outside the
   project folder.
-- **No screen control unless rendering is needed.** Renders go through the
-  ableton-live-computer-use skill, and screen-driven exports are fragile: a
-  stray keystroke once deleted selected tracks. Never leave tracks or time
-  selected, screenshot before every dropdown pick because the rows shift,
-  and keep renders to a minimum.
+- **Render only when step 5 needs it.** Use `export_audio` and keep renders
+  to a minimum. Screen control is only the fallback: if the tool is
+  unavailable or fails, use the ableton-live-computer-use export recipe; a
+  stray keystroke once deleted selected tracks, so leave nothing selected
+  and screenshot before dropdown picks in that fallback. On a host with no
+  screen control either, ask the user to export one stem per doubled track.
 - **A flag is a lead, not a verdict.** Some offsets are deliberate timing
   fixes or rhythmic slice edits. Confirm with audio before recommending a
   move, and say why you left each remaining flag alone.
@@ -176,11 +182,13 @@ as beyond the window.
 
 ### 5. Amp-render cross-check (optional; only when DI flags matter)
 
-Renders cost screen-driven exports, so do them only when a DI flag would
-change your recommendation. Export one stem per doubled track through the
-ableton-live-computer-use skill. Use the Rendered Track dropdown with a typed
-render start and length, leave nothing selected, and press Esc afterwards.
-Then run:
+Render only when a DI flag would change your recommendation. Use
+`export_audio` once per doubled track, naming the track and the render
+start and length. Read its reply before retrying; across a tempo change
+its length check can fail on a correct file. Use the
+ableton-live-computer-use export recipe if the tool is unavailable or
+fails, or ask the user to export one stem per doubled track when the host
+has no screen control either. Then run:
 
 ```bash
 python scripts/render_xcheck.py "SET.als" --pair "A=B" --di-json di.json \

@@ -74,6 +74,9 @@
 - Live's Settings window and routing popups **do** respond to screen-control
   clicks — Settings opens and reads, and both chooser popups render and take
   clicks (observed 2026-08-31). An earlier note here claimed they never
-  responded; it was wrong. The `.als`-patch plus File → Open Recent route is
-  still in `references/rig-and-daw-setup.md` for sessions that have no desktop
-  screen control at all.
+  responded; it was wrong. Input routing, monitoring and arm/solo/mute go
+  through the server first (`set_track_input`, `set_track_monitoring`,
+  `set_track_arm`, `set_track_solo`, `set_track_mute`). Output routing has
+  no setter, so it goes through the chooser popups. The `.als`-patch plus
+  File → Open Recent route in `references/rig-and-daw-setup.md` is the last
+  resort, for a session with no screen control and no tool for the change.

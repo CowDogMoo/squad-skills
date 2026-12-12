@@ -217,14 +217,14 @@ corroboration; the cleaned reading is authored from the salience table.
 - **Cut, do not render.** A render goes through EQ, compression, widening,
   and limiting on the track. The raw sample region is the honest input for
   pitch work, and cutting it is bit-exact (verify with `ffmpeg -f md5`).
-- **Arrangement loop.** `set_arrangement_loop` fails with "Cannot set the
-  Loopstart behind the Songlength" when the current loop is long: the
-  remote script sets start before length. Set a short loop at bar 1 first,
-  then the real one.
-- **No note read-back.** The AbletonMCP remote script (2026-09) has no
-  command that returns notes from any clip. Add notes to a session clip,
-  duplicate it to the arrangement, and verify by opening the clip in Live's
-  editor (screen control) if a reviewer demands direct evidence.
+- **Arrangement loop.** The current `set_arrangement_loop` shrinks the
+  loop before moving it when needed and verifies read-back after a tick.
+  On an older build that fails with "Cannot set the Loopstart behind the
+  Songlength", set a short loop at bar 1 first, then the real one.
+- **Arrangement note read-back.** After duplicating the Session clip to
+  Arrangement, verify with `get_arrangement_clip_notes`. Session clips
+  still have no note reader. Use the editor screenshot as a fallback if the
+  Arrangement reader is unavailable or fails.
 - **Live's octave naming** is C3 = MIDI 60, so MIDI 64 shows as E3 in the
   clip editor while the analysis calls it E4. Say which convention a number
   uses.
