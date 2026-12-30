@@ -16,8 +16,9 @@ runs both.
 
 Pass --cents=40 to render the whole riff 40 cents sharp (tuning-offset control).
 
-Deps: numpy soundfile librosa
-  uv run --with numpy --with soundfile --with librosa make_fixtures.py <out-dir>
+Deps: numpy soundfile librosa numba>=0.63.0
+  # numba>=0.63.0 prevents uv from backtracking to a numba without a numpy cap
+  uv run --with numpy --with soundfile --with librosa --with 'numba>=0.63.0' make_fixtures.py <out-dir>
 """
 from __future__ import annotations
 
