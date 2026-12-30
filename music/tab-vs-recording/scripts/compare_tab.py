@@ -8,9 +8,11 @@ the recording is supplied - scores note-level precision/recall/F-measure at
 the MIREX tolerances (onset +-50 ms, pitch +-50 cents, offsets ignored) plus
 per-quarter F1 to localize wrong passages.
 
-Deps: numpy scipy soundfile librosa pretty_midi mir_eval
+Deps: numpy scipy soundfile librosa numba>=0.60 pretty_midi mir_eval
+  # numba>=0.60 prevents uv from backtracking to an old numba without a numpy cap
   uv run --with numpy --with scipy --with soundfile --with librosa \\
-    --with pretty_midi --with mir_eval scripts/compare_tab.py TAB.mid SONG.wav \\
+    --with 'numba>=0.60' --with pretty_midi --with mir_eval \\
+    scripts/compare_tab.py TAB.mid SONG.wav \\
     [--ref-midi SONG_transcribed.mid] [--subseq] [--json report.json]
 
 Get the transcription with Basic Pitch (`pip install basic-pitch`, then

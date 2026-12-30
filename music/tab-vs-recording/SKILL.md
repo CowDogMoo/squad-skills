@@ -23,8 +23,10 @@ Lakh MIDI Dataset; nothing here is invented.
 4. Run the script:
 
 ```bash
+# numba>=0.60 prevents uv from backtracking to an old numba without a numpy cap.
 uv run --with numpy --with scipy --with soundfile --with librosa \
-  --with pretty_midi --with mir_eval scripts/compare_tab.py \
+  --with 'numba>=0.60' --with pretty_midi --with mir_eval \
+  scripts/compare_tab.py \
   TAB.mid SONG.wav --ref-midi SONG_basic_pitch.mid --json report.json
 ```
 

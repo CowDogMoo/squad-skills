@@ -89,6 +89,7 @@
         "scipy",
         "soundfile",
         "librosa",
+        "numba>=0.60",
         "mir_eval",
         "pretty_midi"
       ]

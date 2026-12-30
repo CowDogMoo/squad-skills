@@ -1,6 +1,8 @@
 numpy
 scipy
 librosa
+# Prevent uv from backtracking to an old numba without a numpy upper bound.
+numba>=0.60
 soundfile
 pretty_midi
 mido
